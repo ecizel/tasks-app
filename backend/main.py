@@ -1,0 +1,22 @@
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from routes import router as task_router
+
+app = FastAPI()
+
+GLOBAL_PREFIX = "/api"
+origins = ["http://localhost:5173"]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+app.include_router(task_router, prefix=GLOBAL_PREFIX)
+
+@app.get("/api")
+async def api_healthy_check():
+    return {"message": "Healthy"}

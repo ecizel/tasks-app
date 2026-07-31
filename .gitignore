@@ -1,0 +1,59 @@
+# Ambientes virtuais (captura venv, .venv, env em qualquer pasta)
+venv/
+.venv/
+env/
+ENV/
+
+# Arquivos de cache do Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Configurações locais / Segredos
+.env
+.env.*
+!.env.example
+
+# Dependências do Node (ignora node_modules em qualquer nível do projeto)
+**/node_modules/
+
+# Builds e artefatos de saída
+dist/
+dist-ssr/
+*.tsbuildinfo
+.eslintcache
+
+# Logs do Node/Yarn/PNPM
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Cypress / Vitest
+coverage/
+cypress/videos/
+cypress/screenshots/
+__screenshots__/
+
+# Editores de texto
+.DS_Store
+*.local
+
+# Vite
+*.timestamp-*-*.mjs
+
+# VS Code / IDEs
+.vscode/*
+!.vscode/extensions.json
+!.vscode/tasks.json
+!.vscode/launch.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
