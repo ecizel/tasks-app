@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from routes import router as task_router
+from database import init_db
 
 app = FastAPI()
 
@@ -16,6 +17,10 @@ app.add_middleware(
 )
 
 app.include_router(task_router, prefix=GLOBAL_PREFIX)
+
+@app.on_event("startup")
+def startup_event():
+    init_db()
 
 @app.get("/api")
 async def api_healthy_check():
