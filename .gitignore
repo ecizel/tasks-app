@@ -11,7 +11,9 @@ __pycache__/
 .pytest_cache/
 
 # SqLite
-**/*.db
+*.db
+*.db-shm
+*.db-wal
 
 # Configurações locais / Segredos
 .env
